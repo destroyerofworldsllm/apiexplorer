@@ -72,12 +72,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "API configuration not found" });
       }
 
+      // Filter sensitive headers before using them
+      const sensitiveHeaders = ['cookie', 'set-cookie', 'authorization', 'x-api-key'];
+      const filteredCustomHeaders = Object.fromEntries(
+        Object.entries(customHeaders || {}).filter(([key]) => 
+          !sensitiveHeaders.some(sensitive => key.toLowerCase().includes(sensitive.toLowerCase()))
+        )
+      );
+
       // Build request headers
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
         'User-Agent': 'API-Playground/1.0',
         ...apiConfig.customHeaders,
-        ...customHeaders,
+        ...filteredCustomHeaders,
       };
 
       // Add authentication headers
@@ -94,6 +102,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Construct full URL
       const url = `${apiConfig.baseUrl}${endpoint}`;
 
+      // Security: Validate URL to prevent SSRF attacks
+      try {
+        const urlObj = new URL(url);
+        
+        // Only allow http and https protocols
+        if (!['http:', 'https:'].includes(urlObj.protocol)) {
+          return res.status(400).json({ message: "Invalid protocol. Only HTTP and HTTPS are allowed." });
+        }
+        
+        // Prevent access to private/internal networks
+        const hostname = urlObj.hostname;
+        const ip = hostname.match(/^\d+\.\d+\.\d+\.\d+$/);
+        
+        if (ip) {
+          const parts = hostname.split('.').map(Number);
+          // Block private IPv4 ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 127.0.0.0/8
+          if (
+            (parts[0] === 10) ||
+            (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
+            (parts[0] === 192 && parts[1] === 168) ||
+            (parts[0] === 127) ||
+            (parts[0] === 0) ||
+            (parts[0] === 169 && parts[1] === 254) // Link-local
+          ) {
+            return res.status(400).json({ message: "Access to private networks is not allowed." });
+          }
+        }
+        
+        // Block localhost variations
+        if (['localhost', '0.0.0.0'].includes(hostname.toLowerCase())) {
+          return res.status(400).json({ message: "Access to localhost is not allowed." });
+        }
+        
+      } catch (urlError) {
+        return res.status(400).json({ message: "Invalid URL format." });
+      }
+
+
       // Record start time
       const startTime = Date.now();
 
@@ -105,6 +151,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           headers,
           data: body,
           timeout: 30000, // 30 second timeout
+          maxContentLength: 10 * 1024 * 1024, // 10MB max response size
+          maxBodyLength: 1 * 1024 * 1024, // 1MB max request body size
           validateStatus: () => true, // Don't throw on HTTP error status codes
         });
 
@@ -121,12 +169,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
           responseTime,
         });
 
+        // Filter sensitive headers from response
+        const filteredResponseHeaders = Object.fromEntries(
+          Object.entries(response.headers || {}).filter(([key]) => 
+            !['set-cookie', 'cookie', 'authorization', 'www-authenticate'].some(sensitive => 
+              key.toLowerCase().includes(sensitive.toLowerCase())
+            )
+          )
+        );
+
         res.json({
           success: true,
           statusCode: response.status,
           statusText: response.statusText,
           data: response.data,
-          headers: response.headers,
+          headers: filteredResponseHeaders,
           responseTime,
           url,
         });
