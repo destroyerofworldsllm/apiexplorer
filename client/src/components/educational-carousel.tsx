@@ -43,43 +43,14 @@ const slides: CarouselSlide[] = [
 
 export function EducationalCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
   useEffect(() => {
-    if (!isAutoPlaying) return;
-
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 5000);
 
     return () => clearInterval(interval);
-  }, [isAutoPlaying]);
-
-  // Resume auto-play after user interaction
-  useEffect(() => {
-    if (isAutoPlaying) return;
-
-    const resumeTimer = setTimeout(() => {
-      setIsAutoPlaying(true);
-    }, 8000); // Resume auto-play after 8 seconds of inactivity
-
-    return () => clearTimeout(resumeTimer);
-  }, [isAutoPlaying]); // Removed currentSlide dependency to prevent conflicts
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
-    setIsAutoPlaying(false);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
-    setIsAutoPlaying(false);
-  };
-
-  const goToSlide = (index: number) => {
-    setCurrentSlide(index);
-    setIsAutoPlaying(false);
-  };
+  }, []);
 
   const currentSlideData = slides[currentSlide];
   const Icon = currentSlideData.icon;
@@ -89,37 +60,13 @@ export function EducationalCarousel() {
       <div className="relative overflow-hidden glass-card rounded-2xl p-8 min-h-[280px]">
         {/* Slide Content */}
         <div className="relative z-10">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex items-center space-x-4">
-              <div className={`p-3 rounded-full bg-gradient-to-r ${currentSlideData.gradient} bg-opacity-20`}>
-                <Icon className="h-8 w-8 text-white" />
-              </div>
-              <h2 className="text-3xl font-bold neon-text text-white">
-                {currentSlideData.title}
-              </h2>
+          <div className="flex items-center space-x-4 mb-6">
+            <div className={`p-3 rounded-full bg-gradient-to-r ${currentSlideData.gradient} bg-opacity-20`}>
+              <Icon className="h-8 w-8 text-white" />
             </div>
-            
-            {/* Navigation Controls */}
-            <div className="flex items-center space-x-2">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={prevSlide}
-                className="hover:bg-white/10"
-                data-testid="carousel-prev"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={nextSlide}
-                className="hover:bg-white/10"
-                data-testid="carousel-next"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </Button>
-            </div>
+            <h2 className="text-3xl font-bold neon-text text-white">
+              {currentSlideData.title}
+            </h2>
           </div>
 
           <p className="text-lg text-gray-200 leading-relaxed max-w-4xl">
