@@ -7,6 +7,7 @@ import { Search, Settings, Plus, Download, Bolt } from "lucide-react";
 import { ApiCard } from "@/components/api-card";
 import { ConfigurationModal } from "@/components/configuration-modal";
 import { ResponseModal } from "@/components/response-modal";
+import { EducationalCarousel } from "@/components/educational-carousel";
 import { ApiConfiguration } from "@shared/schema";
 
 export default function Home() {
@@ -130,6 +131,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Educational Carousel */}
+        <EducationalCarousel />
 
         <div className="grid lg:grid-cols-4 gap-8">
           {/* Sidebar */}
