@@ -99,14 +99,12 @@ export function EducationalCarousel() {
         </div>
 
         {/* Auto-play indicator */}
-        {isAutoPlaying && (
-          <div className="absolute top-4 right-4 z-10">
-            <div className="flex items-center space-x-2 text-sm text-gray-300">
-              <div className="w-2 h-2 bg-neon-green rounded-full animate-pulse"></div>
-              <span>Auto-playing</span>
-            </div>
+        <div className="absolute top-4 right-4 z-10">
+          <div className="flex items-center space-x-2 text-sm text-gray-300">
+            <div className="w-2 h-2 bg-neon-green rounded-full animate-pulse"></div>
+            <span>Auto-playing</span>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

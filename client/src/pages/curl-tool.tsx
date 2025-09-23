@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Copy, Play, Terminal, Download } from "lucide-react";
+import { Copy, Play, Terminal, Download, Globe } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { SyntaxHighlighter } from "@/components/syntax-highlighter";
 import { useToast } from "@/hooks/use-toast";
