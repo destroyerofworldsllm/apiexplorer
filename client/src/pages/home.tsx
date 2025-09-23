@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Search, Settings, Plus, Download, Bolt, Terminal } from "lucide-react";
+import { Link } from "wouter";
 import { ApiCard } from "@/components/api-card";
 import { ConfigurationModal } from "@/components/configuration-modal";
 import { ResponseModal } from "@/components/response-modal";
@@ -145,16 +146,18 @@ export default function Home() {
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="glass-card rounded-xl p-6 hover:border-neon-cyan transition-all cursor-pointer">
-              <div className="flex items-center space-x-3 mb-3">
-                <Terminal className="h-8 w-8 text-neon-cyan" />
-                <h3 className="text-xl font-semibold text-white">cURL Builder</h3>
+            <Link href="/tools/curl">
+              <div className="glass-card rounded-xl p-6 hover:border-neon-cyan transition-all cursor-pointer">
+                <div className="flex items-center space-x-3 mb-3">
+                  <Terminal className="h-8 w-8 text-neon-cyan" />
+                  <h3 className="text-xl font-semibold text-white">cURL Builder</h3>
+                </div>
+                <p className="text-gray-300 mb-4">
+                  Generate cURL commands with an intuitive interface. No more memorizing flags!
+                </p>
+                <Badge className="bg-neon-cyan text-black">Available Now</Badge>
               </div>
-              <p className="text-gray-300 mb-4">
-                Generate cURL commands with an intuitive interface. No more memorizing flags!
-              </p>
-              <Badge className="bg-neon-cyan text-black">Available Now</Badge>
-            </div>
+            </Link>
             
             <div className="glass-card rounded-xl p-6 opacity-75">
               <div className="flex items-center space-x-3 mb-3">

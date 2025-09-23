@@ -63,20 +63,20 @@ export function Navigation() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="glass-card border-border/50">
-                <DropdownMenuItem>
-                  <Link href="/apis/featured" className="flex items-center w-full" data-testid="nav-apis-featured">
-                    Featured APIs
-                  </Link>
+                <DropdownMenuItem disabled>
+                  <span className="flex items-center w-full text-muted-foreground">
+                    Featured APIs (Coming Soon)
+                  </span>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Link href="/apis/categories" className="flex items-center w-full" data-testid="nav-apis-categories">
-                    Browse Categories
-                  </Link>
+                <DropdownMenuItem disabled>
+                  <span className="flex items-center w-full text-muted-foreground">
+                    Browse Categories (Coming Soon)
+                  </span>
                 </DropdownMenuItem>
-                <DropdownMenuItem>
-                  <Link href="/apis/newest" className="flex items-center w-full" data-testid="nav-apis-newest">
-                    Newest APIs
-                  </Link>
+                <DropdownMenuItem disabled>
+                  <span className="flex items-center w-full text-muted-foreground">
+                    Newest APIs (Coming Soon)
+                  </span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -113,16 +113,15 @@ export function Navigation() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Link href="/learn">
-              <Button 
-                variant={isActive("/learn") ? "default" : "ghost"}
-                className={isActive("/learn") ? "api-button text-white" : "text-foreground hover:text-neon-cyan"}
-                data-testid="nav-learn"
-              >
-                <BookOpen className="mr-2 h-4 w-4" />
-                Learn
-              </Button>
-            </Link>
+            <Button 
+              variant="ghost"
+              disabled
+              className="text-muted-foreground cursor-not-allowed"
+              data-testid="nav-learn"
+            >
+              <BookOpen className="mr-2 h-4 w-4" />
+              Learn (Coming Soon)
+            </Button>
           </nav>
 
           <Button variant="ghost" className="md:hidden" data-testid="button-mobile-menu">
