@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Globe, Wrench, Zap, BookOpen } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Globe, Wrench, Zap, BookOpen } from "lucide-react";
 
 interface CarouselSlide {
   id: string;
@@ -80,20 +79,15 @@ export function EducationalCarousel() {
         />
 
         {/* Slide Indicators */}
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10" role="tablist">
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
           {slides.map((_, index) => (
-            <button
+            <div
               key={index}
-              onClick={() => goToSlide(index)}
               className={`w-3 h-3 rounded-full transition-all duration-300 ${
                 index === currentSlide
                   ? "bg-white scale-125"
-                  : "bg-white/40 hover:bg-white/60"
+                  : "bg-white/40"
               }`}
-              role="tab"
-              aria-selected={index === currentSlide}
-              aria-label={`Go to slide ${index + 1}: ${slides[index].title}`}
-              data-testid={`carousel-indicator-${index}`}
             />
           ))}
         </div>

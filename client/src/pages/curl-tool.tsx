@@ -269,7 +269,7 @@ export default function CurlTool() {
                       <Checkbox 
                         id="follow-redirects"
                         checked={followRedirects}
-                        onCheckedChange={setFollowRedirects}
+                        onCheckedChange={(checked) => setFollowRedirects(checked === true)}
                       />
                       <Label htmlFor="follow-redirects">Follow redirects (-L)</Label>
                     </div>
@@ -278,7 +278,7 @@ export default function CurlTool() {
                       <Checkbox 
                         id="insecure"
                         checked={insecure}
-                        onCheckedChange={setInsecure}
+                        onCheckedChange={(checked) => setInsecure(checked === true)}
                       />
                       <Label htmlFor="insecure">Allow insecure connections (-k)</Label>
                     </div>
@@ -361,7 +361,11 @@ export default function CurlTool() {
               <CardContent>
                 {generatedCommand ? (
                   <div className="space-y-4">
-                    <SyntaxHighlighter code={generatedCommand} language="bash" />
+                    <pre className="bg-muted/50 p-4 rounded-lg overflow-x-auto">
+                      <code className="text-sm text-foreground whitespace-pre-wrap break-all">
+                        {generatedCommand}
+                      </code>
+                    </pre>
                     <div className="flex flex-wrap gap-2">
                       <Badge variant="secondary">Ready to use</Badge>
                       <Badge variant="outline">Copy & paste into terminal</Badge>
