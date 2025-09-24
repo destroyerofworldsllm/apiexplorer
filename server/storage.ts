@@ -140,14 +140,21 @@ export class MemStorage implements IStorage {
   async createApiConfiguration(config: InsertApiConfiguration): Promise<ApiConfiguration> {
     const id = randomUUID();
     const apiConfig: ApiConfiguration = {
-      ...config,
       id,
-      createdAt: new Date(),
+      name: config.name,
+      baseUrl: config.baseUrl,
       description: config.description || null,
+      category: config.category,
+      icon: config.icon,
       rating: config.rating || null,
       authType: config.authType || "none",
       authConfig: (config.authConfig as any) || null,
       customHeaders: (config.customHeaders as any) || null,
+      endpoints: config.endpoints as any,
+      isPublic: config.isPublic ?? true,
+      requiresAuth: config.requiresAuth ?? false,
+      rateLimited: config.rateLimited ?? false,
+      createdAt: new Date(),
     };
     this.apiConfigurations.set(id, apiConfig);
     return apiConfig;
@@ -158,11 +165,21 @@ export class MemStorage implements IStorage {
     if (!existing) return undefined;
 
     const updated: ApiConfiguration = {
-      ...existing,
-      ...config,
+      id: existing.id,
+      name: config.name || existing.name,
+      baseUrl: config.baseUrl || existing.baseUrl,
+      description: config.description !== undefined ? config.description : existing.description,
+      category: config.category || existing.category,
+      icon: config.icon || existing.icon,
+      rating: config.rating !== undefined ? config.rating : existing.rating,
       authType: config.authType || existing.authType,
       authConfig: (config.authConfig as any) || existing.authConfig,
       customHeaders: (config.customHeaders as any) || existing.customHeaders,
+      endpoints: (config.endpoints as any) || existing.endpoints,
+      isPublic: config.isPublic !== undefined ? config.isPublic : existing.isPublic,
+      requiresAuth: config.requiresAuth !== undefined ? config.requiresAuth : existing.requiresAuth,
+      rateLimited: config.rateLimited !== undefined ? config.rateLimited : existing.rateLimited,
+      createdAt: existing.createdAt,
     };
     this.apiConfigurations.set(id, updated);
     return updated;
