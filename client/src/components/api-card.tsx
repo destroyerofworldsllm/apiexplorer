@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Settings, Copy, User, Folder, Search, Sun, Calendar, FileText, Users, MessageCircle, File } from "lucide-react";
+import { Settings, Copy, User, Folder, Search, Sun, Calendar, FileText, Users, MessageCircle, File, Shield, Phone, Building, DollarSign } from "lucide-react";
 import { ApiConfiguration, ExecuteApiRequest } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -25,6 +25,10 @@ const iconMap: Record<string, any> = {
   "fas fa-users": Users,
   "fas fa-comments": MessageCircle,
   "fas fa-file": File,
+  "fas fa-shield-alt": Shield,
+  "fas fa-phone": Phone,
+  "fas fa-building": Building,
+  "fas fa-dollar-sign": DollarSign,
 };
 
 const categoryColors: Record<string, string> = {
@@ -33,6 +37,7 @@ const categoryColors: Record<string, string> = {
   social: "bg-neon-pink/20 text-neon-pink",
   finance: "bg-neon-cyan/20 text-neon-cyan",
   entertainment: "bg-neon-purple/20 text-neon-purple",
+  government: "bg-blue-500/20 text-blue-400",
 };
 
 export function ApiCard({ api, onResponse, onConfigure }: ApiCardProps) {

@@ -26,7 +26,8 @@ export default function Home() {
 
   // Show only featured/best APIs on homepage 
   const featuredApis = apis.filter((api) => {
-    const isPopular = ["github", "openweather", "jsonplaceholder"].includes(api.id?.toLowerCase() || "");
+    const featuredNames = ["GitHub API", "OpenWeather API", "JSONPlaceholder", "Austin Open Data Portal"];
+    const isPopular = featuredNames.includes(api.name);
     const matchesSearch = searchQuery ? (
       api.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       api.description?.toLowerCase().includes(searchQuery.toLowerCase())
@@ -36,6 +37,7 @@ export default function Home() {
 
   const categories = [
     { id: "all", name: "All APIs", icon: "fas fa-globe", count: apis.length },
+    { id: "government", name: "Government", icon: "fas fa-city", count: apis.filter(api => api.category === "government").length },
     { id: "social", name: "Social", icon: "fas fa-share-alt", count: apis.filter(api => api.category === "social").length },
     { id: "weather", name: "Weather", icon: "fas fa-cloud-sun", count: apis.filter(api => api.category === "weather").length },
     { id: "finance", name: "Finance", icon: "fas fa-chart-line", count: apis.filter(api => api.category === "finance").length },

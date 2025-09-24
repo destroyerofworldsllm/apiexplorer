@@ -73,6 +73,31 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
     };
 
+    // Austin Open Data Portal API
+    const austinId = randomUUID();
+    const austinConfig: ApiConfiguration = {
+      id: austinId,
+      name: "Austin Open Data Portal",
+      baseUrl: "https://data.austintexas.gov/resource",
+      description: "Access Austin's open government datasets including crime data, 311 requests, permits, and city services",
+      category: "government",
+      icon: "fas fa-city",
+      rating: 5,
+      authType: "none",
+      authConfig: null,
+      customHeaders: null,
+      endpoints: [
+        { name: "Crime Reports", path: "/fdj4-gpfu.json?$limit=100", method: "GET", icon: "fas fa-shield-alt" },
+        { name: "311 Service Requests", path: "/xwdj-i9he.json?$limit=100", method: "GET", icon: "fas fa-phone" },
+        { name: "Building Permits", path: "/3syk-w9eu.json?$limit=100", method: "GET", icon: "fas fa-building" },
+        { name: "City Budget", path: "/6mmi-hmc5.json?$limit=100", method: "GET", icon: "fas fa-dollar-sign" },
+      ],
+      isPublic: true,
+      requiresAuth: false,
+      rateLimited: true,
+      createdAt: new Date(),
+    };
+
     // JSONPlaceholder API
     const jsonPlaceholderId = randomUUID();
     const jsonPlaceholderConfig: ApiConfiguration = {
@@ -98,6 +123,7 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
     };
 
+    this.apiConfigurations.set(austinId, austinConfig);
     this.apiConfigurations.set(githubId, githubConfig);
     this.apiConfigurations.set(weatherId, weatherConfig);
     this.apiConfigurations.set(jsonPlaceholderId, jsonPlaceholderConfig);
@@ -119,6 +145,9 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
       description: config.description || null,
       rating: config.rating || null,
+      authType: config.authType || "none",
+      authConfig: (config.authConfig as any) || null,
+      customHeaders: (config.customHeaders as any) || null,
     };
     this.apiConfigurations.set(id, apiConfig);
     return apiConfig;
@@ -131,7 +160,9 @@ export class MemStorage implements IStorage {
     const updated: ApiConfiguration = {
       ...existing,
       ...config,
+      authType: config.authType || existing.authType,
       authConfig: (config.authConfig as any) || existing.authConfig,
+      customHeaders: (config.customHeaders as any) || existing.customHeaders,
     };
     this.apiConfigurations.set(id, updated);
     return updated;

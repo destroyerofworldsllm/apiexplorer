@@ -1,0 +1,95 @@
+
+
+🛠️ Technologies Used
+Frontend Framework & Build Tools:
+
+React 18 - Component-based UI framework with hooks
+
+TypeScript - Type safety and better development experience
+
+Vite - Fast build tool with hot module replacement
+
+Wouter - Lightweight client-side routing (alternative to React Router)
+
+UI & Styling:
+
+Tailwind CSS - Utility-first CSS framework
+Radix UI - Accessible, unstyled UI primitives
+shadcn/ui - Pre-built components using Radix + Tailwind
+Lucide React - Beautiful icon library
+Framer Motion - Animation library (configured but minimal usage)
+State Management & Data:
+
+TanStack Query (React Query) - Server state management and caching
+Axios - HTTP client for API requests
+React Hook Form - Form handling with validation
+Zod - Schema validation
+Backend & Database:
+
+Express.js - Node.js web framework
+Drizzle ORM - Type-safe database toolkit
+PostgreSQL - Database (via Neon)
+In-memory storage - Current data persistence
+📁 File Structure & Descriptions
+Root Configuration
+package.json - Dependencies and scripts
+vite.config.ts - Build configuration with path aliases
+tailwind.config.ts - Tailwind CSS customization
+postcss.config.js - CSS processing configuration
+Client Side (client/src/)
+Main App Files:
+
+App.tsx - Root component with routing setup (Home, cURL tool)
+main.tsx - React app entry point
+index.css - Global styles, CSS variables, neon theme colors
+Pages (client/src/pages/):
+
+home.tsx - Landing page with carousel, featured APIs, tool previews
+curl-tool.tsx - Complete cURL command builder interface
+not-found.tsx - 404 error page
+Components (client/src/components/):
+
+navigation.tsx - Header navigation with dropdowns
+educational-carousel.tsx - Auto-rotating slides about APIs
+api-card.tsx - Individual API display cards with execute buttons
+configuration-modal.tsx - Modal for creating/editing API configurations
+response-modal.tsx - Modal showing detailed API response data
+syntax-highlighter.tsx - JSON syntax highlighting component
+UI Components (client/src/components/ui/):
+
+Pre-built shadcn components (Button, Input, Modal, etc.)
+These are the building blocks you'll use for new features
+Utilities (client/src/lib/):
+
+queryClient.ts - TanStack Query configuration
+utils.ts - Helper functions (class merging, etc.)
+Hooks (client/src/hooks/):
+
+use-toast.ts - Toast notification system
+Server Side (server/)
+index.ts - Express server setup and configuration
+routes.ts - API endpoints (/api/configurations, /api/execute)
+storage.ts - Data storage interface and in-memory implementation
+vite.ts - Vite integration for development
+Shared (shared/)
+schema.ts - TypeScript types and Zod schemas shared between frontend/backend
+🔗 How Components Work Together
+Data Flow:
+
+APIs list comes from server/storage.ts → displayed in api-card.tsx
+API execution happens via server/routes.ts → results shown in response-modal.tsx
+Navigation connects all pages via wouter routing
+State management handled by TanStack Query for server data, React state for UI
+Styling System:
+
+CSS variables in index.css define the neon color palette
+Tailwind classes handle layout and responsive design
+shadcn components provide consistent, accessible UI elements
+Key Files for Quick Edits:
+
+index.css - Change colors, fonts, animations
+home.tsx - Modify homepage content and layout
+educational-carousel.tsx - Update carousel slides content
+curl-tool.tsx - Add new cURL features or examples
+server/storage.ts - Add new APIs to the collection
+The architecture is clean and modular - each component has a single responsibility, making it easy to modify individual features without affecting others. The TypeScript types will guide you and catch errors as you make changes!
